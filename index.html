@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little Africa Market — Every piece, $20.</title>
+<meta name="description" content="A traveling rack of one-of-one garments from the Little Africa Market. Every piece is $20. When it's gone, it's gone.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:title" content="Little Africa Market">
+<meta property="og:description" content="Every piece, $20. One of one. From the rack to your doorstep.">
+<meta property="og:image" content="/assets/hero.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="/assets/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg0:#f5ead6; --bg1:#f9f2e6; --bg2:#fdfbf7;
+    --ink0:#1a1208; --ink1:#3b3227; --ink-mute:#7d7365;
+    --line:#d4cab7; --line-strong:#b3a998;
+    --accent:#c5482a; --accent-soft:#e2a991; --accent-deep:#9a3820;
+    --display:'Fraunces',Georgia,serif;
+    --body:'Inter',-apple-system,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg0);
+    color:var(--ink0);
+    font-family:var(--body);
+    font-size:clamp(15px,.5vw + 13px,17px);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding:max(0px,env(safe-area-inset-top)) max(0px,env(safe-area-inset-right)) max(0px,env(safe-area-inset-bottom)) max(0px,env(safe-area-inset-left));
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence baseFrequency='.85' numOctaves='2' /></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/></svg>");
+    opacity:.06;mix-blend-mode:multiply;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,32px);position:relative;z-index:1}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute)}
+  .accent-mark{color:var(--accent)}
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg0) 88%,transparent);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+  nav .row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:20px}
+  nav .brand{font-family:var(--display);font-weight:600;font-size:19px;color:var(--ink0);letter-spacing:-.01em;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  nav .brand .star{color:var(--accent);font-size:.9em}
+  nav .links{display:flex;gap:24px}
+  nav .links a{color:var(--ink1);text-decoration:none;font-size:14px;letter-spacing:.01em}
+  nav .links a:hover{color:var(--accent)}
+  @media (max-width:640px){nav .links{display:none}}
+  /* hero */
+  .hero{padding:clamp(56px,9vw,120px) 0 clamp(56px,8vw,100px)}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:48px;align-items:center}
+  @media (min-width:880px){.hero-grid{grid-template-columns:1.05fr 1fr;gap:72px}}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute);padding:8px 14px;border:1px solid var(--accent-soft);border-radius:999px;background:rgba(255,255,255,.4)}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1{font-family:var(--display);font-weight:500;font-size:clamp(44px,7vw,86px);line-height:.98;letter-spacing:-.025em;margin-top:24px;max-width:14ch}
+  h1 em{font-style:italic;color:var(--accent);font-weight:400}
+  .sub{color:var(--ink1);margin-top:24px;font-size:clamp(17px,1vw + 14px,21px);line-height:1.5;max-width:52ch}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:500;font-size:15px;text-decoration:none;font-family:var(--body);transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease;cursor:pointer;border:none}
+  .btn-primary{background:var(--accent);color:var(--bg2)}
+  .btn-primary:hover{background:var(--accent-deep);transform:translateY(-1px)}
+  .btn-secondary{background:transparent;color:var(--ink0);border:1px solid var(--line-strong)}
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-visual{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg1);aspect-ratio:4/5;box-shadow:0 24px 60px -28px rgba(26,18,8,.35),0 4px 12px -8px rgba(26,18,8,.15)}
+  .hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+  /* metric strip */
+  .strip{padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg1)}
+  .strip .row{display:flex;flex-wrap:wrap;align-items:center;gap:24px;justify-content:space-between}
+  .strip .label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute)}
+  .strip .stats{display:flex;flex-wrap:wrap;gap:32px}
+  .strip .stat{font-family:var(--display);font-weight:500;font-size:18px;color:var(--ink0);letter-spacing:-.005em}
+  .strip .stat span{color:var(--accent);font-style:italic;font-weight:500}
+  /* sections */
+  section{padding:clamp(64px,9vw,120px) 0;position:relative;z-index:1}
+  .section-head{display:grid;gap:12px;max-width:760px;margin-bottom:48px}
+  .section-head h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,4.4vw,50px);line-height:1.04;letter-spacing:-.022em}
+  .section-head h2 em{font-style:italic;color:var(--accent);font-weight:500}
+  .section-head p{color:var(--ink1);margin-top:6px;max-width:54ch}
+  .divider{display:flex;align-items:center;justify-content:center;gap:16px;padding:8px 0;color:var(--ink-mute)}
+  .divider .line{flex:1;height:1px;background:var(--line);max-width:160px}
+  .divider .star{font-size:14px;color:var(--accent)}
+  /* product grid */
+  .grid{display:grid;grid-template-columns:repeat(1,1fr);gap:28px}
+  @media (min-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:32px}}
+  @media (min-width:960px){.grid{grid-template-columns:repeat(3,1fr);gap:36px 32px}}
+  .item{display:flex;flex-direction:column;gap:0}
+  .item .photo{position:relative;aspect-ratio:4/5;background:var(--bg1);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+  .item:hover .photo{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(26,18,8,.3)}
+  .item .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .item .sku{position:absolute;top:14px;left:14px;background:var(--bg2);color:var(--ink-mute);font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid var(--line)}
+  .item .price{position:absolute;top:14px;right:14px;background:var(--accent);color:var(--bg2);font-family:var(--display);font-weight:500;font-size:14px;padding:6px 12px;border-radius:999px;letter-spacing:-.005em}
+  .item .meta{padding:18px 4px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+  .item h3{font-family:var(--display);font-weight:500;font-size:20px;line-height:1.18;letter-spacing:-.005em;color:var(--ink0)}
+  .item h3 em{font-style:italic;color:var(--accent);font-weight:500}
+  .item .desc{color:var(--ink-mute);font-size:13px;margin-top:6px;padding:0 4px;line-height:1.5}
+  .item .buy{margin-top:14px;display:flex;gap:10px;align-items:center;padding:0 4px}
+  .item .buy a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border:1px solid var(--ink0);border-radius:10px;font-family:var(--body);font-size:13px;font-weight:500;color:var(--ink0);background:transparent;text-decoration:none;letter-spacing:.01em;transition:background .2s ease,color .2s ease}
+  .item .buy a:hover{background:var(--ink0);color:var(--bg0)}
+  .item .buy .tag{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);padding:0 4px}
+  .item.sold .photo::after{content:"";position:absolute;inset:0;background:rgba(245,234,214,.55);mix-blend-mode:multiply}
+  .item.sold .price{background:var(--ink-mute)}
+  .item.sold .buy a{border-color:var(--line-strong);color:var(--ink-mute);pointer-events:none}
+  .item.sold h3::after{content:" · sold";color:var(--ink-mute);font-style:italic;font-size:.7em;letter-spacing:0;font-weight:400}
+  /* story / quote */
+  .story{background:var(--bg1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .story-grid{display:grid;gap:48px;grid-template-columns:1fr;align-items:center}
+  @media (min-width:880px){.story-grid{grid-template-columns:1fr 1.1fr;gap:80px}}
+  .story h2{font-family:var(--display);font-weight:400;font-style:italic;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.018em;color:var(--ink0)}
+  .story h2 em{color:var(--accent);font-style:italic}
+  .story p{color:var(--ink1);margin-top:24px;font-size:17px;line-height:1.65;max-width:52ch}
+  .story p::first-letter{font-family:var(--display);font-size:3.4em;float:left;line-height:.85;padding:8px 12px 0 0;color:var(--accent);font-style:italic;font-weight:500}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(1,1fr);gap:20px}
+  @media (min-width:720px){.steps{grid-template-columns:repeat(3,1fr);gap:28px}}
+  .step{padding:32px 28px;border:1px solid var(--line);border-radius:18px;background:var(--bg1);position:relative}
+  .step .num{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  .step h3{font-family:var(--display);font-weight:500;font-size:24px;color:var(--ink0)}
+  .step p{color:var(--ink1);margin-top:10px;font-size:15px}
+  /* details (spec) */
+  .details-grid{display:grid;grid-template-columns:1fr;gap:48px}
+  @media (min-width:880px){.details-grid{grid-template-columns:1.1fr 1fr;gap:72px;align-items:center}}
+  table.spec{width:100%;border-collapse:collapse;font-feature-settings:"tnum","zero"}
+  table.spec td{padding:16px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+  table.spec td:first-child{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);width:36%;padding-right:24px}
+  table.spec td:last-child{color:var(--ink1)}
+  table.spec td b{color:var(--accent);font-weight:500;font-style:italic;font-family:var(--display)}
+  .details-visual{border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:var(--bg2)}
+  .details-visual img{width:100%;height:100%;object-fit:cover}
+  /* manifesto */
+  .manifesto{text-align:center;max-width:780px;margin:0 auto}
+  .manifesto h2{font-family:var(--display);font-weight:400;font-style:italic;font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-.022em}
+  .manifesto h2 em{color:var(--accent);font-style:italic}
+  .manifesto p{color:var(--ink1);margin-top:22px;font-size:17px;line-height:1.6}
+  /* cta band */
+  .cta{padding-bottom:clamp(64px,9vw,120px)}
+  .cta-band{background:var(--accent);color:var(--bg2);border-radius:24px;padding:clamp(56px,8vw,90px);text-align:center;position:relative;overflow:hidden}
+  .cta-band::after{content:"✦";position:absolute;font-size:clamp(140px,22vw,260px);font-family:var(--display);color:rgba(255,255,255,.08);right:-40px;bottom:-90px;line-height:.8;pointer-events:none}
+  .cta-band h2{font-family:var(--display);font-weight:500;font-size:clamp(30px,4.4vw,52px);line-height:1.04;letter-spacing:-.022em;position:relative}
+  .cta-band h2 em{font-style:italic;color:var(--bg0)}
+  .cta-band p{margin-top:16px;opacity:.86;position:relative;font-size:17px}
+  .cta-band .btn{background:var(--bg0);color:var(--ink0);margin-top:32px;position:relative}
+  .cta-band .btn:hover{background:var(--bg2);transform:translateY(-1px)}
+  /* contact */
+  .contact{padding-top:0}
+  .contact-card{display:grid;grid-template-columns:1fr;gap:32px;padding:clamp(32px,5vw,56px);border:1px solid var(--line);border-radius:18px;background:var(--bg1)}
+  @media (min-width:760px){.contact-card{grid-template-columns:1fr 1fr;gap:48px}}
+  .contact h3{font-family:var(--display);font-weight:500;font-size:26px;line-height:1.15}
+  .contact p{color:var(--ink1);margin-top:14px;font-size:15px}
+  .contact .placeholder{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-mute);padding:6px 12px;border:1px dashed var(--line-strong);border-radius:999px;display:inline-block;margin-top:18px}
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:48px 0 56px;background:var(--bg1);position:relative;z-index:1}
+  footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+  footer .made{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute)}
+  footer .links{display:flex;flex-wrap:wrap;gap:24px;font-size:14px}
+  footer .links a{color:var(--ink1);text-decoration:none}
+  footer .links a:hover{color:var(--accent)}
+  @media (prefers-reduced-motion:no-preference){
+    .fade-up{opacity:0;transform:translateY(16px);animation:fadeUp .9s ease-out forwards}
+    .delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap row">
+    <a href="#" class="brand"><span class="star">✦</span> Little Africa Market</a>
+    <div class="links">
+      <a href="#shop">Shop</a>
+      <a href="#story">Story</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker fade-up"><span class="dot"></span>Little Africa Market · Every piece $20</span>
+      <h1 class="fade-up delay-1">Worn with <em>story</em>. Sold with <em>care</em>.</h1>
+      <p class="sub fade-up delay-2">A traveling rack of one-of-one garments — embroidered hoodies, draped tunics, wax-print shirts. Pulled from the rail in Manhattan, mailed to your door. Twenty dollars flat, every piece, no exceptions.</p>
+      <div class="ctas fade-up delay-3">
+        <a href="#shop" class="btn btn-primary">Shop the rack</a>
+        <a href="#story" class="btn btn-secondary">Our story</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-up delay-2">
+      <img src="/assets/hero.jpg" alt="The Little Africa Market clothing rail under a white canopy, Manhattan street market" loading="eager">
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap row">
+    <span class="label">The rack today</span>
+    <div class="stats">
+      <span class="stat"><span>6</span> pieces left</span>
+      <span class="stat"><span>$20</span> flat</span>
+      <span class="stat"><span>1</span> of one</span>
+      <span class="stat">Ships in <span>48h</span></span>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">01 — The Rack</span>
+      <h2>Every piece, $20. <em>One of one.</em></h2>
+      <p>Pulled directly from the rail. When it's gone, it's gone — every garment is unique, sourced and stitched by hand. Tap any piece to claim it.</p>
+    </div>
+
+    <div class="grid">
+      <article class="item">
+        <div class="photo">
+          <span class="sku">LAM-001</span>
+          <span class="price">$20</span>
+          <img src="/assets/product-1.jpg" alt="Heather grey hoodie with embroidered red rose chest patches" loading="lazy">
+        </div>
+        <div class="meta"><h3>Rose-Embroidered <em>Hoodie</em></h3></div>
+        <p class="desc">Heather grey pullover, two hand-stitched red roses across the chest. Soft cotton fleece.</p>
+        <div class="buy">
+          <a href="mailto:hello@littleafrica.market?subject=Claim%20LAM-001%20Rose-Embroidered%20Hoodie">Claim it — $20</a>
+          <span class="tag">1 left</span>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="photo">
+          <span class="sku">LAM-002</span>
+          <span class="price">$20</span>
+          <img src="/assets/product-2.jpg" alt="Long black tunic with cream draped sash" loading="lazy">
+        </div>
+        <div class="meta"><h3>Long Tunic with <em>Cream Sash</em></h3></div>
+        <p class="desc">Floor-length black tunic, vertical ivory drape from shoulder to hem. Light cotton.</p>
+        <div class="buy">
+          <a href="mailto:hello@littleafrica.market?subject=Claim%20LAM-002%20Long%20Tunic">Claim it — $20</a>
+          <span class="tag">1 left</span>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="photo">
+          <span class="sku">LAM-003</span>
+          <span class="price">$20</span>
+          <img src="/assets/product-3.jpg" alt="Mid-length black drape dress with cream sash" loading="lazy">
+        </div>
+        <div class="meta"><h3>Mid-Length <em>Drape Dress</em></h3></div>
+        <p class="desc">Mid-calf black drape with a single off-white linen sash. Easy fit, room to move.</p>
+        <div class="buy">
+          <a href="mailto:hello@littleafrica.market?subject=Claim%20LAM-003%20Drape%20Dress">Claim it — $20</a>
+          <span class="tag">1 left</span>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="photo">
+          <span class="sku">LAM-004</span>
+          <span class="price">$20</span>
+          <img src="/assets/product-4.jpg" alt="Black robe with embroidered floral hem detail" loading="lazy">
+        </div>
+        <div class="meta"><h3>Floral-Hem <em>Robe</em></h3></div>
+        <p class="desc">Long flowing black robe with three small floral motifs hand-stitched along the lower hem.</p>
+        <div class="buy">
+          <a href="mailto:hello@littleafrica.market?subject=Claim%20LAM-004%20Floral%20Robe">Claim it — $20</a>
+          <span class="tag">1 left</span>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="photo">
+          <span class="sku">LAM-005</span>
+          <span class="price">$20</span>
+          <img src="/assets/product-5.jpg" alt="Cream and ivory floral print long-sleeve dress" loading="lazy">
+        </div>
+        <div class="meta"><h3>Ivory Botanical <em>Long-Sleeve</em></h3></div>
+        <p class="desc">Long-sleeve dress in cream and ivory with subtle ochre and rust botanical print throughout.</p>
+        <div class="buy">
+          <a href="mailto:hello@littleafrica.market?subject=Claim%20LAM-005%20Ivory%20Botanical">Claim it — $20</a>
+          <span class="tag">1 left</span>
+        </div>
+      </article>
+
+      <article class="item">
+        <div class="photo">
+          <span class="sku">LAM-006</span>
+          <span class="price">$20</span>
+          <img src="/assets/product-6.jpg" alt="White short-sleeve camp shirt with green pineapple print" loading="lazy">
+        </div>
+        <div class="meta"><h3>Pineapple <em>Camp Shirt</em></h3></div>
+        <p class="desc">White short-sleeve camp collar with allover green and gold pineapple print. Crisp summer cotton.</p>
+        <div class="buy">
+          <a href="mailto:hello@littleafrica.market?subject=Claim%20LAM-006%20Pineapple%20Camp%20Shirt">Claim it — $20</a>
+          <span class="tag">1 left</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="divider"><span class="line"></span><span class="star">✦</span><span class="line"></span></div>
+
+<section id="story" class="story">
+  <div class="wrap story-grid">
+    <div>
+      <span class="eyebrow">02 — Story</span>
+      <h2 style="margin-top:14px">A little corner of a <em>big continent.</em></h2>
+      <p>The rack sits on a stretch of Manhattan sidewalk under a white pop-up canopy, hooked between two buildings that wear their fire escapes like jewelry. Each piece arrives from a different hand — embroidered in one apartment, draped in another, printed on a press six time zones away. The shop is small on purpose. We'd rather pass twenty things along well than rush past two hundred.</p>
+    </div>
+    <div>
+      <span class="eyebrow">A note on sourcing</span>
+      <p style="margin-top:14px;color:var(--ink1)">Every garment listed today was photographed from the actual rail. Names and descriptions are written from what we see in the piece — fabric, stitch, drape — not from a catalog. If a maker credit is missing it's because we're still tracing it. Ask and we'll tell you what we know.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">03 — How it works</span>
+      <h2>Simple as <em>that.</em></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01 — Pick</div>
+        <h3>Choose the piece</h3>
+        <p>Tap "Claim it" on anything still on the rack. Every garment is one of one — first email wins.</p>
+      </div>
+      <div class="step">
+        <div class="num">02 — Pack</div>
+        <h3>We wrap it same day</h3>
+        <p>Folded in tissue, sealed in a kraft mailer, in the post within 48 hours. No plastic.</p>
+      </div>
+      <div class="step">
+        <div class="num">03 — Wear</div>
+        <h3>Send us a picture</h3>
+        <p>Tag us when you do. We love seeing pieces find new lives in cities we'll never visit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">04 — The details</span>
+      <h2>What you're <em>getting.</em></h2>
+    </div>
+    <div class="details-grid">
+      <table class="spec">
+        <tr><td>Price</td><td><b>$20 flat</b> — every item, no haggling, no hidden fees</td></tr>
+        <tr><td>Sizing</td><td>Mostly <b>generous</b> — most pieces fit S–L, some unisex. Email for measurements before you claim.</td></tr>
+        <tr><td>Materials</td><td>Cotton, light cotton blends, wax print on a few pieces. Hand-stitched detailing on items LAM-001 and LAM-004.</td></tr>
+        <tr><td>Shipping</td><td>$6 flat in the US, $14 international. Ships within 48 hours of claim.</td></tr>
+        <tr><td>Returns</td><td>One-of-one means final sale — but we'll always honor a swap if a measurement was wrong on our end.</td></tr>
+        <tr><td>Care</td><td>Cold wash, hang dry. No bleach. The embroidery thanks you.</td></tr>
+      </table>
+      <div class="details-visual">
+        <img src="/assets/product-5.jpg" alt="Detail of woven textile texture from the rack" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap manifesto">
+    <span class="eyebrow">05 — Why $20</span>
+    <h2 style="margin-top:14px">One <em>price</em>. No <em>haggling</em>. No <em>hierarchy.</em></h2>
+    <p>A street rack works because it's clear: everything's the same and everything's special. Twenty dollars covers the maker, the post, and the small overhead of running a stall. There's no premium tier. There's no clearance bin. There's just the rack, and what's on it, until it's gone.</p>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Pick a piece. <em>Make it yours.</em></h2>
+      <p>Every item is one-of-one. First come, first served.</p>
+      <a href="#shop" class="btn">Back to the rack</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact-card">
+      <div>
+        <span class="eyebrow">06 — Reach us</span>
+        <h3 style="margin-top:14px">Questions, custom requests, wholesale.</h3>
+        <p>Email is the fastest way to claim a piece or ask about sizing. We answer everything within a day.</p>
+      </div>
+      <div>
+        <p style="margin-top:0"><strong style="font-family:var(--display);font-weight:500;font-size:17px;color:var(--ink0)">hello@littleafrica.market</strong></p>
+        <p style="margin-top:6px;color:var(--ink-mute);font-size:14px">Manhattan street market · pop-up rack · seasonal hours</p>
+        <span class="placeholder">Contact details placeholder — swap in real handles before sharing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div class="made">Made for @iqram · 2026-05-10 · ✦ Little Africa Market</div>
+    <div class="links">
+      <a href="#shop">Shop</a>
+      <a href="#story">Story</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#cbb6a4;font:11px/1 'Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+</body>
+</html>
